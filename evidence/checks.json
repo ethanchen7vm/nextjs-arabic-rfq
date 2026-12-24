@@ -1,0 +1,24 @@
+{
+  "project": "nextjs-arabic-rfq",
+  "mode": "local build",
+  "browser": "Chromium 159.0.8154.113",
+  "node": "v24.22.3",
+  "checks": [
+    "en product route after reload · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Product code visible on en deep link",
+    "en inquiry · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "ar product route after reload · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Product code visible on ar deep link",
+    "ar inquiry · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Switch with draft · loss reproduced at 390",
+    "Switch with draft · units restored at 390",
+    "Switch with draft · loss reproduced at 1440",
+    "Switch with draft · units restored at 1440"
+  ],
+  "captures": [
+    "overview",
+    "mobile",
+    "before",
+    "after"
+  ]
+}

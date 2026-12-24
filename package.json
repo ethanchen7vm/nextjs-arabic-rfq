@@ -1,0 +1,23 @@
+{
+  "name": "nextjs-arabic-rfq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Next.js product and quote routes with bilingual deep links and tab-scoped form state.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "next build --webpack && node landing.mjs",
+    "start": "node serve.mjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "next": "16.5.3"
+  }
+}
