@@ -1,5 +1,5 @@
-:HL["/nextjs-arabic-rfq/_next/static/css/1949674ebcfe6431.css","style"]
+:HL["/nextjs-arabic-rfq/_next/static/css/be6ad883500d5c30.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"oc","k":"inquiry","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"ar","s":["_not-found","_global-error"]},"h":112,"c":"$Q2"}]]
-0:{"b":"EpH3rvyZpGFlALekfWyIY","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"WefqCcW5E4uerjWkfdg3V","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
