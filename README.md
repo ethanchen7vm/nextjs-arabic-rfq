@@ -1,16 +1,18 @@
-# Luma · Arabic RFQ routes in Next.js
+[![Luma · Arabic RFQ routes in Next.js · 2 languages · 6 routes](docs/cover.svg)](https://ethanchen7vm.github.io/nextjs-arabic-rfq/en/products/ln-240/)
 
-**Arabic & RTL engineering　/　03**　 ·　 Next.js · React · static export
+# Keep a quote draft across real language routes
 
-[Open interactive demo](https://ethanchen7vm.github.io/nextjs-arabic-rfq/en/products/ln-240/) · [العربية](https://ethanchen7vm.github.io/nextjs-arabic-rfq/ar/products/ln-240/) · [Inquiry](https://ethanchen7vm.github.io/nextjs-arabic-rfq/en/inquiry/) · [Reproduce the issue](https://ethanchen7vm.github.io/nextjs-arabic-rfq/en/inquiry/?baseline=1) · [Verification](#verification)
+**Luma**　 /　 Arabic & RTL engineering　 /　 03 of 12　 ·　 Next.js · React · static export
 
-## Keep a quote draft across real language routes
+**[Open demo](https://ethanchen7vm.github.io/nextjs-arabic-rfq/en/products/ln-240/)** · [التجربة بالعربية](https://ethanchen7vm.github.io/nextjs-arabic-rfq/ar/products/ln-240/) · [Reproduce the issue](https://ethanchen7vm.github.io/nextjs-arabic-rfq/en/inquiry/?baseline=1) · [Visual walkthrough](https://ethanchen7vm.github.io/ethanchen7vm/nextjs-arabic-rfq/) · [شرح بالعربية](https://ethanchen7vm.github.io/ethanchen7vm/ar/nextjs-arabic-rfq/) · [Run tests](#verification)
 
 A buyer can land directly on a product through a shared link. Both the product and the inquiry must survive a refresh below a repository path. A full navigation to the Arabic quote used to discard the draft.
 
-The comparison link opts into a reconstructed fault. The normal entry opens the repaired view.
+The comparison opens a deliberately reconstructed fault. The regular demo starts in the repaired state. [Open the English inquiry directly](https://ethanchen7vm.github.io/nextjs-arabic-rfq/en/inquiry/).
 
-**English / العربية**　Request a quote / طلب عرض سعر · Clear / مسح
+**Control labels**　Request a quote / طلب عرض سعر · Clear / مسح
+
+![Product · LN-240 → English draft · 12 units → Arabic preview · 12 units](docs/sequence.svg)
 
 ## Try it
 
@@ -18,11 +20,14 @@ The comparison link opts into a reconstructed fault. The normal entry opens the 
 2. Start an English inquiry, choose **Clear**, enter `0` units and `studio@example.invalid`. Submit to see the quantity error.
 3. Change the quantity to `12`, follow the Arabic language link in the same tab and preview the inquiry. It should show the product and 12 units. **Clear** removes both saved fields.
 
-| The translated inquiry lost its quantity | A quote preview retains 12 units |
-| --- | --- |
-| ![The translated inquiry lost its quantity](evidence/before.png) | ![A quote preview retains 12 units](evidence/after.png) |
+<table>
+<tr>
+<td width="50%" valign="top"><a href="evidence/before.png"><img src="evidence/before.png" width="100%" alt="The comparison leaves both fields empty after navigation. Submitting exposes the missing draft."></a><br><b>Lost fields</b><br>The comparison leaves both fields empty after navigation. Submitting exposes the missing draft.</td>
+<td width="50%" valign="top"><a href="evidence/after.png"><img src="evidence/after.png" width="100%" alt="The Arabic form restores both fields and previews LN-240 × 12."></a><br><b>Arabic preview</b><br>The Arabic form restores both fields and previews LN-240 × 12.</td>
+</tr>
+</table>
 
-[Full preview](evidence/overview.png) · [Mobile capture](evidence/mobile.png)
+[Compare these states in the interactive viewer](https://ethanchen7vm.github.io/ethanchen7vm/nextjs-arabic-rfq/#frame-before) · [View all 7 screenshots](#screens)
 
 ## How it works
 
@@ -30,9 +35,49 @@ The comparison link opts into a reconstructed fault. The normal entry opens the 
 
 [app/studio.jsx](app/studio.jsx) reads two session keys after mount and stores each edit before navigation. The comparison skips storage. Request controls wait for initialization, so a visitor cannot submit a draft while it is still being restored. The tests reload both product URLs, inspect the two language alternates and exercise both quote routes.
 
+### The key decision
+
+An ordinary link loads a fresh page. Writing each edit to session storage lets the next route read it after mounting. The inquiry waits for this step to finish before accepting input.
+
+```jsx
+let before = new URLSearchParams(location.search).get('baseline') === '1'
+B(before)
+if (form && !before) {
+  Q(sessionStorage.getItem('luma.units') || '')
+  M(sessionStorage.getItem('luma.demoEmail') || '')
+}
+A(true)
+```
+
+[Read this block in app/studio.jsx](app/studio.jsx#L22-L28) · [Follow the test](test.mjs)
+
+## What can go wrong
+
+| Condition | Reproduce | Expected result |
+| --- | --- | --- |
+| Direct link | Reload each language’s product path | LN-240 and the localized product remain visible. |
+| Form navigation | Move the draft to Arabic in the same tab | The preview contains 12 units. |
+| Intentional clearing | Clear the inquiry, then reload | Both fields remain empty. |
+
+## Screens
+
+The lighting catalog starts a buyer on the route to the LN-240 fixture. Open any image at full size, or [follow the sequence with captions](https://ethanchen7vm.github.io/ethanchen7vm/nextjs-arabic-rfq/#viewer).
+
+[![Luma at desktop and mobile widths](docs/preview.png)](https://ethanchen7vm.github.io/ethanchen7vm/nextjs-arabic-rfq/#viewer)
+
+[Original desktop view](evidence/overview.png)　 ·　 [Original mobile view](evidence/mobile.png)　 ·　 The illustration and quote form stack in one reading column on a phone.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="evidence/product.png"><img src="evidence/product.png" width="100%" alt="The Arabic product loads directly after refresh. Its code and 24 W specification are unchanged."></a><br><b>Arabic deep link</b><br>The Arabic product loads directly after refresh. Its code and 24 W specification are unchanged.</td>
+<td width="33%" valign="top"><a href="evidence/invalid.png"><img src="evidence/invalid.png" width="100%" alt="Zero units trigger a form-level message before any preview appears."></a><br><b>Rejected quantity</b><br>Zero units trigger a form-level message before any preview appears.</td>
+<td width="33%" valign="top"><a href="evidence/draft.png"><img src="evidence/draft.png" width="100%" alt="The corrected draft contains 12 units and a synthetic email address before navigation."></a><br><b>English draft</b><br>The corrected draft contains 12 units and a synthetic email address before navigation.</td>
+</tr>
+</table>
+
 ## Verification
 
-Use Node.js 24 with npm. The tests use an installed Chrome or Chromium browser, or an executable selected by `CHROME_PATH`. With no suitable system browser, run `npx playwright-core install chromium` after installing dependencies. The lockfile pins the dependency tree.
+Use Node.js 24 with npm. The [lockfile](package-lock.json) pins the dependency tree. Tests look for Chrome or Chromium, including an executable specified by `CHROME_PATH`. If needed, run `npx playwright-core install chromium` after installing dependencies.
 
 ```sh
 git clone https://github.com/ethanchen7vm/nextjs-arabic-rfq.git
@@ -43,15 +88,21 @@ npm test
 npm start
 ```
 
-Open [the local demo](http://127.0.0.1:7103/) after starting the server. Stop it with Ctrl+C. The test suite launches a separate temporary server automatically.
+Open [the local demo](http://127.0.0.1:7103/). Stop the server with Ctrl+C. Tests run their own temporary server.
 
-The [browser test](test.mjs) records **10 named checks** in [the local run](evidence/checks.json) with Chromium 159.0.8154.113 on Windows and Node.js v24.22.3. The page-width check covers 320, 360, 390, 430, 768, 1024 and 1440 CSS pixels. See the log for the exact states checked at each size.
+The [browser test](test.mjs) recorded **11 named checks** in [the local run](evidence/checks.json) with Chromium 159.0.8154.113 and Node.js v24.22.3 on Windows. The page-width check covers 320, 360, 390, 430, 768, 1024 and 1440 CSS pixels. The log gives the exact states covered.
 
-- `node test.mjs --capture` refreshes the local browser evidence after a build.
+- `npm run capture` refreshes the local browser evidence after a build and copies the listed images to the static output.
 - `node test.mjs --online` exercises the hosted demo in a fresh browser context.
 
 ## Scope
 
 This static export assumes the repository prefix in next.config.mjs. Change it and the landing page, metadata, test and server paths together if relocating the app. Drafts need session storage in the current tab. Use sample values only. The preview sends no email or lead.
 
-An independent [VerisMetric](https://verismetric.com/) engineering example with synthetic data. [Browse all twelve projects](https://github.com/ethanchen7vm).
+This is an independent VerisMetric example with synthetic data. Please use sample inputs.
+
+---
+
+**Keep exploring**　[Nocturne · Keep stage left on the same side](https://ethanchen7vm.github.io/ethanchen7vm/rtl-theatre-seating/)　 ·　 [Export Desk · Give each paid order one credit grant](https://ethanchen7vm.github.io/ethanchen7vm/stripe-fulfillment-ledger/)
+
+[All 12 case studies](https://ethanchen7vm.github.io/ethanchen7vm/)　 ·　 [Ethan on GitHub](https://github.com/ethanchen7vm)　 ·　 [Contact VerisMetric](mailto:ethan@verismetric.com)

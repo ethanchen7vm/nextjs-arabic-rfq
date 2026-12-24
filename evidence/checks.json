@@ -13,12 +13,16 @@
     "Switch with draft · loss reproduced at 390",
     "Switch with draft · units restored at 390",
     "Switch with draft · loss reproduced at 1440",
-    "Switch with draft · units restored at 1440"
+    "Switch with draft · units restored at 1440",
+    "Draft survives a refresh until Clear removes both values"
   ],
   "captures": [
     "overview",
+    "product",
     "mobile",
     "before",
+    "invalid",
+    "draft",
     "after"
   ]
 }

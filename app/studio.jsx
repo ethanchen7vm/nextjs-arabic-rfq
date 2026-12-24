@@ -93,6 +93,7 @@ export default function Page({ ar, view }) {
                   value={qty}
                   onChange={(e) => {
                     Q(e.target.value)
+                    E(false)
                     if (!baseline) sessionStorage.setItem('luma.units', e.target.value)
                     S(false)
                   }}
@@ -110,6 +111,7 @@ export default function Page({ ar, view }) {
                   value={mail}
                   onChange={(e) => {
                     M(e.target.value)
+                    E(false)
                     if (!baseline) sessionStorage.setItem('luma.demoEmail', e.target.value)
                     S(false)
                   }}
@@ -188,6 +190,21 @@ export default function Page({ ar, view }) {
           'Fictional studio · Sample data stays in this tab · Use sample data only',
           'استوديو افتراضي · عرض محلي · استخدم بيانات تجريبية فقط',
         )}
+        <nav className="case-notes" aria-label={t('Project links', 'روابط المشروع')}>
+          <a
+            data-study
+            href={
+              ar
+                ? 'https://ethanchen7vm.github.io/ethanchen7vm/ar/nextjs-arabic-rfq/'
+                : 'https://ethanchen7vm.github.io/ethanchen7vm/nextjs-arabic-rfq/'
+            }
+          >
+            {t('Walkthrough', 'شرح الخطوات')} ↗
+          </a>
+          <a data-repo href="https://github.com/ethanchen7vm/nextjs-arabic-rfq">
+            {t('Code and tests', 'الشيفرة والاختبارات')} ↗
+          </a>
+        </nav>
       </footer>
     </>
   )

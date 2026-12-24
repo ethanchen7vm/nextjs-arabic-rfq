@@ -112,6 +112,10 @@ try {
   }
   await visit('en/')
   await shot('overview')
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/nextjs-arabic-rfq/',
+  )
   for (const lang of ['en', 'ar']) {
     await visit(lang + '/products/ln-240/')
     await page.reload()
@@ -120,6 +124,7 @@ try {
     test((await txt('main')).includes('LN-240'), 'Product code visible on ' + lang + ' deep link')
     assert.equal(await $('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr')
     assert.equal(await $('link[hreflang]').count(), 2)
+    if (lang === 'ar') await shot('product')
     await click('.cta')
     await page.waitForURL('**/' + lang + '/inquiry/')
     await layout(lang + ' inquiry')
@@ -134,7 +139,10 @@ try {
       await fill('[name=email]', 'studio@example.invalid')
       await click('form .cta')
       await $('form [role=alert]').waitFor()
+      if (!baseline && w === 1440) await shot('invalid')
       await fill('[name=qty]', '12')
+      assert.equal(await $('form [role=alert]').count(), 0)
+      if (!baseline && w === 1440) await shot('draft')
       await click('#switch')
       await page.waitForURL('**/ar/inquiry/**')
       await $('form .cta:enabled').waitFor()
@@ -150,6 +158,29 @@ try {
       if (w === 390 && !baseline) await shot('mobile')
     }
   }
+
+  await page.reload()
+  await $('form .cta:enabled').waitFor()
+  assert.equal(await $('[name=qty]').inputValue(), '12')
+  assert.equal(await $('[name=email]').inputValue(), 'studio@example.invalid')
+  await click('form button[type=button]')
+  await page.reload()
+  await $('form .cta:enabled').waitFor()
+  test(
+    (await $('[name=qty]').inputValue()) === '' && (await $('[name=email]').inputValue()) === '',
+    'Draft survives a refresh until Clear removes both values',
+  )
+
+  const expectedLocale = (await $('html').getAttribute('lang')) === 'ar' ? 'ar/' : ''
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/' + expectedLocale + name + '/',
+  )
+  assert.equal(
+    await $('[data-repo]').getAttribute('href'),
+    'https://github.com/ethanchen7vm/' + name,
+  )
+  await fit()
 
   assert.deepEqual([...problems], [])
   const report = {
