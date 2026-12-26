@@ -101,6 +101,10 @@ This static export assumes the repository prefix in next.config.mjs. Change it a
 
 This is an independent VerisMetric example with synthetic data. Please use sample inputs.
 
+## Check the first page load
+
+Open the Arabic product URL in a fresh tab and inspect the initial HTML. The [Next.js App Router guide to Arabic RTL](https://verismetric.com/guides/nextjs-app-router-arabic-rtl/) covers server-rendered language and direction, component direction and reciprocal links between translated pages.
+
 ---
 
 **Keep exploring**　[Nocturne · Keep stage left on the same side](https://ethanchen7vm.github.io/ethanchen7vm/rtl-theatre-seating/)　 ·　 [Export Desk · Give each paid order one credit grant](https://ethanchen7vm.github.io/ethanchen7vm/stripe-fulfillment-ledger/)
